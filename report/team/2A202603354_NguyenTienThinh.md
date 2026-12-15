@@ -11,7 +11,7 @@
 - **T4, dẫn chặng:**
   - Gán episode 17–24: 5 MDL, 1 LBL, 1 SNS, 1 PRC. Bốn episode `id` trong phần này có ba nguyên nhân khác nhau (MDL, SNS, PRC), không gán theo loại lỗi.
   - Phản biện chéo 8/8 episode của Lâm (25–32), đề nghị đổi 3 mã (#28 SNS → MDL, #29 SNS → MDL, #30 SNS → LBL). #30 và #24 cùng một track nhãn nên phải thống nhất mã.
-  - Hợp nhất 5 phần thành `ket-qua/triage.json` bằng script kiểm tự động: đúng mẫu, đủ 40/40, mỗi `evidence` có số, không xung đột mã, rà dấu hiệu gán hàng loạt (TODO: số episode trùng / xung đột đã xử lý).
+  - Hợp nhất 5 phần thành `ket-qua/triage.json` bằng script kiểm tự động: đúng mẫu, đủ 40/40, mỗi `evidence` có số, không xung đột mã, rà dấu hiệu gán hàng loạt. Kết quả: 40/40 episode, có số 40/40, 0 xung đột mã giữa các phần. So với đánh giá độc lập của tôi, 34/40 trùng mã; 6 episode khác được gửi lại người gán kèm phép đo, người gán giữ quyền chốt.
 - **T5:** gửi Hạnh 6 ứng viên sửa nhãn kèm số đo LiDAR (track dùng một ID cho hai vật, hộp 0 điểm không có vật chắn, nhãn chép qua khoảng đứt, kích thước nhảy).
 - **Soát độc lập cả 40 episode** trước khi hợp nhất, để phát hiện chỗ lệch giữa các phần và thống nhất quy tắc gán cho hộp 0 điểm (vùng quanh hộp cũng trống → SNS; xung quanh có điểm mà riêng hộp trống → LBL).
 - **T6:** đưa cho Tuấn Anh bảng số episode theo nguyên nhân và các phát hiện chung:
