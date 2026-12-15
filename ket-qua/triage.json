@@ -41,8 +41,8 @@
   },
   {
     "ep": "03-id-L1334-48",
-    "root_cause": "LBL",
-    "evidence": "13 dòng nhãn liền nhau f38-50 của L1334 có đúng 0 điểm LiDAR (support.csv) ở 29,2 m, nơi trung vị class 1 là 160 điểm; xác suất 13 frame đều 0 điểm dưới chuẩn ~6e-12; điểm LiDAR gần nhất cách tâm hộp 20,4 m. Giả thuyết còn lại là PRC (lệch frame nhãn/dữ liệu), phép đo phân biệt là dịch frame +1: tỉ lệ hộp 0 điểm tăng từ 0,447 lên 0,583 nên không có lệch frame. v1 cũng đổi ID đúng frame 48 (20240) nên đây không phải hồi quy của v2."
+    "root_cause": "SNS",
+    "evidence": "0 điểm ở 13 frame f38-50 của L1334 và không có điểm nào trong bán kính 20 m quanh tâm hộp (điểm gần nhất 33,6-35,8 m; hộp ở 29,2 m), trong khi từ f51 có 25-31 điểm (support.csv) ở đúng vị trí đó và hộp đứng yên 29,2 m → vật có thật, cả vùng mất điểm chứ không phải hộp đặt sai chỗ. v1 cũng đổi ID ở f48 (20240) nên không phải hồi quy v2. Cùng vùng và thời điểm với 03-id-L1259-51: seq03 f48-50 có 26/32 hộp nhãn < 30 m là 0 điểm so với 53/524 ở frame khác, và cả khối f38-50 của seq03 có ≥ 50% hộp < 30 m là 0 điểm trong khi seq01, seq02 không có frame nào như vậy. Đã loại PRC bằng phép dịch frame: tỉ lệ hộp 0 điểm ở shift 0 là 0,447 và shift +1 là 0,583 nên không có lệch frame."
   },
   {
     "ep": "04-id-L1361-39",
@@ -52,27 +52,27 @@
   {
     "ep": "01-yaw-L1416-50",
     "root_cause": "MDL",
-    "evidence": "Dự đoán lệch nhãn 179,0-180,0 độ ở 4/4 frame f50-53 trong khi hướng nhãn chỉ đổi 6,9 độ suốt track và tỉ lệ kích thước pred/nhãn là 1,00-1,08. v1 trên cùng frame lệch không quá 1,7 độ nên đây là hồi quy hướng của v2, không phải lỗi nhãn."
+    "evidence": "Dự đoán lệch nhãn 179,0-180,0 độ ở 4/4 frame f50-53 trong khi hướng nhãn chỉ đổi 6,9 độ suốt track và tỉ lệ kích thước pred/nhãn là 1,00-1,08. v1 trên cùng frame lệch không quá 1,7 độ nên đây là hồi quy hướng của v2, không phải lỗi nhãn. Ghi thêm cho T5: chiều dài nhãn lật 2,29 → 0,91 m giữa f50 và f51, rồi 0,92 → 2,30 m ở f55, tức nhãn đổi trục dài/ngắn giữa các frame liền kề."
   },
   {
     "ep": "05-id-L1231-18",
     "root_cause": "MDL",
-    "evidence": "Hộp có 190 điểm ở 32,9 m (trung vị class 1 ở 30-40 m là 53 điểm); track bị sót ở f16-17 dù còn 3602 và 631 điểm rồi nhận ID mới 20179 tại f18. v1 giữ ID 20119 ổn định qua f17-19. Giả thuyết còn lại là PRC vì cách khoảng đứt f20 đúng 1 frame; phép đo phân biệt là mật độ episode quanh cửa sổ: 0 episode khác chồng lên, không có cụm lỗi quanh khoảng đứt."
+    "evidence": "Hộp có 190 điểm ở 32,9 m (trung vị class 1 ở 30-40 m là 53 điểm); track bị sót ở f16-17 dù còn 3602 và 631 điểm rồi nhận ID mới 20179 tại f18. v1 giữ ID 20119 ổn định qua f17-19. Giả thuyết còn lại là PRC: frame sót 16-17 cách khoảng đứt f20 từ 3-4 frame, và v1 trong cùng điều kiện vẫn giữ ID nên không phải lỗi chung của dữ liệu quanh khoảng đứt."
   },
   {
     "ep": "05-size-L1480-37",
     "root_cause": "MDL",
-    "evidence": "Nhãn dài 9,96 và 11,64 m khớp trung vị class 3 của sequence_05 (9,97 m, n=12 track) trong khi dự đoán v2 chỉ còn 6,06 và 7,37 m; tỉ lệ pred/nhãn 0,61-0,63. v1 trên cùng frame cho 9,78 và 11,89 m nên v2 ước lượng thiếu chiều dài, nhãn không phải nguyên nhân."
+    "evidence": "Nhãn dài 9,96 và 11,64 m khớp trung vị class 3 của sequence_05 (9,97 m, n=12 track) trong khi dự đoán v2 chỉ còn 6,06 và 7,37 m; tỉ lệ pred/nhãn 0,61-0,63. v1 trên cùng frame cho 9,78 và 11,89 m nên v2 ước lượng thiếu chiều dài, nhãn không phải nguyên nhân. Trên toàn bộ dữ liệu, 125/125 hộp class 3 khớp có dài v2/v1 trung vị 0,620 và lệch > 10%, còn class 1, 2, 4, 5 lệch ở 0 hộp (n = 3787, 202, 1093, 231)."
   },
   {
     "ep": "01-id-P20221-38",
-    "root_cause": "MDL",
-    "evidence": "Track dự đoán 20221 đổi hộp nhãn khớp từ L1329 sang L1324 tại f38 với score 0,62. Hai hộp nhãn cách nhau 3,88 m tại f38 và giữ 3,9-5,8 m suốt f35-46, mỗi hộp có điểm riêng (21 và 50 điểm) nên là hai vật khác nhau, không phải nhãn trùng. Cùng sự kiện được ghi ở phía nhãn (01-id-L1324-38 và 01-id-L1329-38) xác nhận đây là hoán đổi ID của tracker."
+    "root_cause": "LBL",
+    "evidence": "Nhãn L1329 và L1324 tráo ID tại f38: L1329 nhảy 10,1 m (y -37,9 → -27,8) sang đúng quỹ đạo L1324 vừa đi, chiều dài tráo theo (L1329 2,30 → 1,73 m, L1324 1,35 → 2,30 m). Hai track dự đoán trơn ở cả hai bản (y -46,0 → -37,8 → -31,5 → -25,6), và v1 đổi ID y hệt v2 ở cùng frame (20220 ↔ 20209, cùng IoU) nên lỗi ở ID nhãn chứ không ở tracker. Hai hộp nhãn cách nhau 3,88 m tại f38 và giữ 3,9-5,8 m suốt f35-46, mỗi hộp có điểm riêng (21 và 50 điểm) nên không phải nhãn trùng."
   },
   {
     "ep": "05-size-L1305-23",
     "root_cause": "LBL",
-    "evidence": "Nhãn 5,94-6,16 x 2,64-2,77 x 2,23-2,75 m trong khi trung vị class 1 của sequence_05 là 4,45x1,81x1,58 m (n=273 track) và dự đoán 4,45-4,59 m khớp chuẩn. Cùng episode xuất hiện ở v1 (05-size-L1305-23) với dự đoán y hệt, nên nguyên nhân chung là nhãn chứ không phải v2."
+    "evidence": "Nhãn 5,94-6,16 x 2,64-2,77 x 2,23-2,75 m trong khi trung vị class 1 của sequence_05 là 4,45x1,81x1,58 m (n=273 track) và dự đoán 4,45-4,59 m khớp chuẩn. Cùng episode xuất hiện ở v1 (05-size-L1305-23) với dự đoán y hệt, nên nguyên nhân chung là nhãn chứ không phải v2. Sát khoảng đứt f26 nhưng v1 lỗi giống hệt nên không phải PRC của riêng v2."
   },
   {
     "ep": "04-id-P20108-16",
