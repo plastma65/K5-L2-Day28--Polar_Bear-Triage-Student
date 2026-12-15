@@ -14,5 +14,5 @@
 
 - Kết quả đã kiểm: recall gộp v1 83,4% (5683/6816) và v2 79,8% (5438/6816) khớp số công bố; precision, IDSW và Frag cũng khớp.
 - Cách kiểm: đối chiếu bảng với đầu ra `python -m evalkit --metrics all [--v1]` và thẻ báo cáo của đội mô hình.
-- Công cụ AI: dùng (coach cho phép) để viết script tổng hợp số và soạn nháp nhận xét, chỉ trên số tổng hợp. Script được chạy thử trên dữ liệu giả có đáp án biết trước, rồi đối chiếu với `evalkit` trên gói thật.
+- Công cụ AI: dùng (coach cho phép) để viết script tổng hợp số và soạn nháp nhận xét, chỉ trên số tổng hợp. Script được chạy thử trên dữ liệu giả có đáp án biết trước, rồi đối chiếu với `evalkit` trên gói thật. Khi nhờ AI góp ý exit ticket, bản nháp có nhắc vài mã episode kèm số đo. Phần góp ý của AI được kiểm lại bằng số đếm tổng hợp từ `evalkit`.
 - Điều đã học: một chỉ số gộp có thể che mất nơi lỗi thật sự nằm. Recall gộp giảm 3,6 điểm trông như v2 kém đi đều khắp, nhưng khi cắt theo class thì 210/245 hộp mất thuộc class 5; bỏ class 5, recall chỉ giảm 0,6 điểm. Cắt lát cũng giúp bác bỏ giả thuyết: tỉ lệ sót gần khoảng đứt thấp hơn phần còn lại ở cả hai bản, nên khoảng đứt không giải thích được phần suy giảm.
