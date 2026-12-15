@@ -136,8 +136,8 @@
   },
   {
     "ep": "02-miss-L1103-2",
-    "root_cause": "SNS",
-    "evidence": "v2 bỏ sót 3 frame (2–4), chỉ trung vị 17 điểm (min 12) ở 55,4 m; size nhảy 0,26, yaw 9,7° nên nhãn ổn định. Giả thuyết còn lại MDL vì v1 không miss đoạn này; đo phân biệt: IoU/score v1 ở frame 2–4 và số điểm tối thiểu v1 còn bắt được."
+    "root_cause": "MDL",
+    "evidence": "v2 bỏ sót 3 frame (2–4), hộp nhãn 12–23 điểm ở 62,8 → 47,7 m, nhãn ổn định (yaw nhảy 9,7°). v1 khớp cả 3 frame (IoU 0,56 / 0,94 / 0,79) với cùng số điểm, nên thiếu điểm không giải thích được việc v2 sót → hồi quy của v2. Giả thuyết còn lại SNS (điểm thưa ở xa)."
   },
   {
     "ep": "04-fp-P20284-53",
@@ -151,13 +151,13 @@
   },
   {
     "ep": "04-miss-L1227-13",
-    "root_cause": "LBL",
-    "evidence": "Bỏ sót 11 frame (13–23), hộp nhãn 0 điểm LiDAR (trung vị 0, min 0) dù cách 14,2 m; v1 cũng bỏ sót; tốc độ nhãn ước 13,7 m/frame bất thường → hộp nhãn không bám vật. Khoảng đứt seq04 ở frame 4 và 7, cách xa nên không phải PRC."
+    "root_cause": "SNS",
+    "evidence": "Hộp nhãn 0 điểm suốt 11 frame (13–23) ở 12–33 m (trung vị 14,2 m), rồi 231 điểm ở đúng vị trí đó ở frame 25 → vật có thật. 6–11 nhãn gần cũng 0 điểm ở frame 17–23 → mất điểm theo vùng, không phải hộp đặt sai chỗ. v1 cũng bỏ sót. Giả thuyết còn lại LBL; không xóa nhãn."
   },
   {
     "ep": "03-miss-L1194-18",
-    "root_cause": "PRC",
-    "evidence": "Track dài 3 frame (18–20), sát khoảng đứt frame 21, trung vị 59 điểm, cách 17,3 m; seq03 trung bình 15,2 episode/frame quanh khoảng đứt so với 8,2 ở nơi khác. Yaw nhãn nhảy 64° nên giả thuyết LBL còn mở; đo: yaw nhãn trước/sau khoảng đứt có đổi cùng phía không."
+    "root_cause": "MDL",
+    "evidence": "Class 5, 59 / 17 / 92 điểm ở 17–22 m (frame 18–20). v1 khớp 3/3 frame (IoU 0,74 / 0,92 / 0,81), v2 bỏ sót. Nhãn khớp cùng frame nên không phải lệch frame; khoảng đứt 21 nằm sau episode → PRC bị loại, đây là hồi quy class 5 của v2."
   },
   {
     "ep": "03-fp-P20138-22",
