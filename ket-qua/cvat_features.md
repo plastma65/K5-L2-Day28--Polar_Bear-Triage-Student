@@ -1,0 +1,25 @@
+# Tính năng CVAT cần có — Nhóm Polar Bear (POLAR-BEAR) (nâng cao, tùy chọn)
+
+Mỗi tính năng gắn với một vấn đề nhóm đã gặp hôm nay. Số lấy từ `ket-qua/metrics_repro.md`, `ket-qua/slices.md` và `ket-qua/triage.json`; chỉ ghi số tổng hợp.
+
+| # | Vấn đề (sequence / track / episode, kèm số) | Hành vi mong muốn | Ưu tiên và lý do | Đo trước / sau bằng gì |
+| --- | --- | --- | --- | --- |
+| 1 | **Hộp nhãn không có điểm LiDAR.** 649/6816 hộp nhãn có 0 điểm (seq03 211/1155, seq04 232/1422); chúng chiếm 604/1378 hộp sót của v2. Trong mẫu, episode `05-miss-L1493-42` có hộp nhãn về 0 điểm ở 20,8 m trong khi frame xa hơn còn 908 điểm. Người gán không thấy được điều này khi duyệt từng frame. | Khi người gán lưu một keyframe hoặc đóng job, CVAT đếm số điểm trong mỗi cuboid. Cuboid 0 điểm ở khoảng cách < 50 m được tô viền đỏ và liệt kê trong một bảng cảnh báo. Bấm vào dòng thì nhảy tới frame và track đó. Người gán phải chọn “xóa / sửa / giữ (bị che)” và ghi một lý do. | **Cao.** Nhóm lỗi này lớn nhất theo số frame (41,7% frame sót của v2), và đây là lỗi nhãn kiểm được hoàn toàn tự động. | Số hộp nhãn 0 điểm ở < 50 m trước và sau một vòng rà; thời gian tìm một hộp 0 điểm (duyệt tay so với bấm từ bảng cảnh báo). |
+| 2 | **Đồ thị số điểm theo frame cho từng track.** Để phân biệt LBL và SNS, nhóm phải xem số điểm ở frame trước và sau episode. Ví dụ `01-miss-L1314-40`: điểm giảm 228 → 139 → 75 rồi về 0 ở 25,6 m (bị che hay nhãn sai?); `01-miss-L1403-48`: 0 điểm ở 43–75 m rồi 48 điểm khi vào 38,9 m. CVAT không có góc nhìn này. | Panel bên cạnh danh sách track hiển thị đồ thị số điểm và khoảng cách theo frame của track đang chọn. Frame đang xem được đánh dấu. Có cảnh báo khi số điểm tụt về 0 giữa hai frame có > 50 điểm (mất đột ngột → nghi LBL). | **Cao.** 3/8 episode trong phần của P4 cần đúng phép đo này mới chọn được mã; không có nó thì phải ước lượng bằng mắt. | Số episode phải gán mã tạm vì chưa phân biệt được LBL/SNS, trước và sau khi có panel; độ đồng thuận giữa hai người phản biện chéo. |
+| 3 | **Kích thước nhãn trôi trong một track.** Trong mẫu, `01-miss-L1314-40` có diện tích nhãn nhảy +70% quanh episode. Toàn bộ v2 có 36 episode `size` và 13 episode `yaw` mà người gán phải kiểm xem lỗi nằm ở nhãn hay dự đoán. | Khóa l, w, h theo track: khi người gán đổi kích thước ở một keyframe, CVAT hỏi “áp cho cả track?”. Bảng sức khỏe track cảnh báo khi diện tích đổi > 30% hoặc hướng lật > 90° giữa hai frame liền kề. | **Trung bình.** Lỗi kéo dài suốt track nên sửa một lần được nhiều frame, nhưng số episode ít hơn nhóm 0 điểm. | Số track có diện tích đổi > 30% giữa hai frame liền kề trước và sau khi bật khóa kích thước. |
+| 4 | **Thiếu nhãn ở nơi mô hình thấy vật rõ.** Precision seq03 chỉ 86,4% / 85,1% (v1 / v2) so với ≥ 97,5% ở các sequence khác; dự đoán không khớp ở seq03 chiếm 137/186 (v1) và 144/235 (v2). Episode `03-fp-P20133-23`: fp ổn định 8 frame, trung vị 148 điểm, score 0,954. Bảng sửa nhãn trong lab không có thao tác thêm nhãn. | Lớp phủ dự đoán của mô hình (chỉ đọc) trong CVAT. Dự đoán có score ≥ 0,9, có ≥ 50 điểm và kéo dài ≥ 5 frame mà không có nhãn khớp được tô vàng như “ứng viên thiếu nhãn”. Bấm vào thì tạo cuboid nháp **từ điểm LiDAR** (không chép hộp dự đoán), người gán chỉnh rồi mới lưu. | **Trung bình.** Sửa được lỗi mà 6 thao tác hiện tại không sửa được. Phải giữ quy tắc tạo hộp từ điểm LiDAR để tránh sửa nhãn cho khớp mô hình. | Số dự đoán không khớp ở seq03 sau khi bổ sung nhãn; tỉ lệ ứng viên được người gán xác nhận là vật thật. |
+| 5 | **Bản đồ episode lỗi theo track × frame ngay trong CVAT.** v2 có 1009 episode trên 5 sequence. Hình dạng trên bản đồ nhiệt (dồn quanh khoảng đứt hay trải suốt track) là cách nhanh nhất để đặt giả thuyết. Nhóm dùng nó để bác bỏ PRC: tỉ lệ sót gần khoảng đứt 14,3% (154/1077) thấp hơn phần còn lại 22,4% (912/4077) ở v2. | Nhập file dự đoán và hiện bản đồ nhiệt episode (dòng = track, cột = frame, màu = loại lỗi), có vạch đánh dấu khoảng đứt dữ liệu. Bấm một ô thì nhảy tới frame và track. Lọc được theo class, ví dụ chỉ class 5. | **Trung bình.** Giúp đặt giả thuyết nhanh, nhưng không tự sửa lỗi nào. | Thời gian để tìm ra lát class 5 (recall 84,5% → 44,3%) khi duyệt từng frame, so với khi lọc bản đồ theo class. |
+| 6 | **Bằng chứng không truy vết được.** Rubric yêu cầu mỗi kết luận có ít nhất một con số; khi gộp 40 episode, nhóm phải kiểm tay “có số 40/40”. | Khi người gán sửa nhãn hoặc ghi kết luận, CVAT bắt buộc nhập một dòng lý do và tự đính kèm số điểm LiDAR, khoảng cách, frame. Có thể xuất nhật ký này thành CSV cùng annotation. | **Thấp.** Không sửa trực tiếp lỗi nhãn, nhưng giúp kiểm toán và phản biện chéo. | Số thao tác sửa nhãn có lý do kèm số / tổng thao tác (mục tiêu 100%). |
+
+## Tính năng đã làm (nếu có)
+
+Chưa làm phần B. Ưu tiên nếu còn thời gian: tính năng #1, viết bằng một script đọc annotation xuất từ CVAT cùng điểm LiDAR, rồi liệt kê cuboid 0 điểm ở < 50 m.
+
+- Tên tính năng: …
+- Cách chạy (tối đa 5 dòng):
+
+```
+```
+
+- Một con số cho thấy tác dụng: …
+- Video demo ≤ 2 phút: …
