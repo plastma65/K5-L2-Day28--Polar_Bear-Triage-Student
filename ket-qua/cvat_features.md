@@ -13,13 +13,4 @@ Mỗi tính năng gắn với một vấn đề nhóm đã gặp hôm nay. Số 
 
 ## Tính năng đã làm (nếu có)
 
-Chưa làm phần B. Ưu tiên nếu còn thời gian: tính năng #1, viết bằng một script đọc annotation xuất từ CVAT cùng điểm LiDAR, rồi liệt kê cuboid 0 điểm ở < 50 m.
-
-- Tên tính năng: …
-- Cách chạy (tối đa 5 dòng):
-
-```
-```
-
-- Một con số cho thấy tác dụng: …
-- Video demo ≤ 2 phút: …
+Nhóm **không làm phần B** (chỉ nộp phần A, +4). Nếu làm tiếp, ưu tiên tính năng #1: script đọc annotation xuất từ CVAT cùng điểm LiDAR, liệt kê cuboid 0 điểm ở < 50 m và tách “nghi nhãn sai” với “mất điểm vùng”.
