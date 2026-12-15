@@ -1,0 +1,122 @@
+[
+  {
+    "ep": "05-cls-L1459-33",
+    "root_cause": "LBL",
+    "evidence": "Trung vị 62 điểm, cách xe 62,8 m. Nhãn 1459 chỉ tồn tại 1 frame (33) và ghi class 1 nhưng cao 2,30 m, hơn mọi nhãn class 1 ở 7 episode còn lại (tối đa 2,01 m); trên BEV hộp nhãn và hộp v2 20327 chồng khít (IoU 0,82) nên hình hộp không có vấn đề. v2 đoán class 2 (score 0,86), v1 cũng đoán class 2 và cũng lỗi cls 1/1 frame, nên nghiêng về LBL. Còn khả năng MDL (v1 và v2 cùng thiên lệch class); phép đo phân biệt: xem class nhãn của cùng vật ở frame 31 và 35 (trên BEV hộp 20327 ở hai frame đó trùng một hộp nhãn khác ID 1459); nếu đó là class 2 thì nhãn ở frame 33 sai."
+  },
+  {
+    "ep": "01-yaw-L1121-0",
+    "root_cause": "LBL",
+    "evidence": "Trung vị 203 điểm (nhỏ nhất 68), cách xe 28,6 m. Hộp nhãn 1121 giữ hướng ổn định (nhảy tối đa 2°) nhưng ngược hướng chạy: lệch trung vị 179°, quá 90° ở 4/4 frame xe chạy. v2 lệch nhãn 178–180° ở cả 5 frame, tức gần trùng hướng chạy, và v1 lỗi y hệt 5/5 frame, nên nghiêng về LBL. Còn khả năng MDL nếu xe thực sự chạy lùi (4,9 m/s); phép đo phân biệt: so hướng nhãn với hướng chạy của các xe cùng làn ở frame 0–4 trên BEV và xem chạy lùi 4,9 m/s có hợp lý không."
+  },
+  {
+    "ep": "02-id-P20075-22",
+    "root_cause": "MDL",
+    "evidence": "Trung vị 22 điểm (nhỏ nhất 22), cách xe 37,4 m. Nhãn 1177 và 1212 là hai xe riêng chạy ngược chiều (269° và 87°), có 56 và 22 điểm ở frame 22, đi ngang nhau ở cùng khoảng cách 38,8 m và 37,5 m; hộp nhãn ổn định (nhảy hướng tối đa 24° và 3°). v2 đổi chéo ID hai xe ở frame 22 (IoU 0,74 và 0,87), còn v1 giữ 1 ID cho mỗi track và không lỗi id, nên nghiêng về MDL. Còn khả năng SNS: hộp 1212 thưa dần tới 7 điểm ở frame 23; phép đo phân biệt: số điểm hộp 1212 ở frame 22 và 23 (22 và 7); nếu v2 chỉ mất bám khi hộp dưới 8 điểm thì là SNS."
+  },
+  {
+    "ep": "04-id-P20162-23",
+    "root_cause": "MDL",
+    "evidence": "Trung vị 286 điểm trong hộp dự đoán (nhãn 1287 và 1289 có 558 và 634 điểm), cách xe 19,1 m. Nhãn 1287 và 1289 là hai xe chạy song song cùng hướng 90°, cách xe 18,6 m và 19,0 m, hộp nhãn ổn định (nhảy hướng tối đa 6° và 5°). v2 đổi chéo ID hai xe ở frame 23 (IoU 0,87 và 0,75), v1 giữ 1 ID cho mỗi track và không lỗi id, nên nghiêng về MDL. Còn khả năng PRC: 39,0 track khác cùng lỗi ở frame 23 (trung vị sequence 4,5) dù cách khoảng đứt 16 frame; phép đo phân biệt: xem 39 track đó có cùng đổi ID đúng ở frame 23 và có rớt frame giữa 22 và 23 không; nếu có thì là PRC."
+  },
+  {
+    "ep": "04-id-L1226-16",
+    "root_cause": "MDL",
+    "evidence": "Trung vị 66 điểm, cách xe 42,6 m. Nhãn 1226 là xe gần như đứng yên (dưới 1 m/s), hộp nhãn ổn định 12 frame (nhảy hướng tối đa 3°), điểm tăng đều 7, 25, 41, 66, 119 khi xe tới gần nên không thưa; trên BEV hai hộp v2 20072 và 20108 nằm sát nhau giữa hàng xe đỗ. Track 1226 có 2 ID v2 (20072, 20108) và đổi 1 lần ở frame 16 (IoU 0,71), v1 giữ 1 ID và không lỗi id, nên nghiêng về MDL. Còn khả năng PRC: 11,0 track khác cùng lỗi ở frame 16 (trung vị sequence 4,5) dù cách khoảng đứt 9 frame; phép đo phân biệt: xem các track đó có cùng đổi ID đúng ở frame 16 không; nếu có và có khoảng đứt sát frame 16 thì là PRC."
+  },
+  {
+    "ep": "04-id-L1289-23",
+    "root_cause": "MDL",
+    "evidence": "Trung vị 634 điểm, cách xe 19,0 m. Nhãn 1289 liên tục 7 frame (21–27), hướng 90° ổn định (nhảy tối đa 5°), hộp nhãn ôm đủ điểm; nhãn 1287 bên cạnh (558 điểm) là xe thứ hai chứ không phải cùng một xe. v2 đổi ID ở frame 23 (20162 và 20164, IoU 0,75), v1 giữ 1 ID và không lỗi id; đây là cùng lần đổi chéo của episode 04-id-P20162-23 nhìn từ phía nhãn, nên nghiêng về MDL. Còn khả năng SNS: hộp 1289 còn 0 điểm ở frame 24 (15,7 m) ngay sau lỗi; phép đo phân biệt: so điểm trong hộp 1289 ở frame 22, 23, 24 (83, 634, 0); nếu v2 đổi ID khi điểm đã tụt thì là SNS."
+  },
+  {
+    "ep": "03-id-P20027-8",
+    "root_cause": "MDL",
+    "evidence": "Trung vị 1590 điểm, cách xe 6,8 m. Nhãn 1131 và 1136 là hai xe chạy song song cùng hướng (272° và 273°) với 1598 và 1815 điểm, hộp nhãn ổn định (nhảy hướng tối đa 3° và 2°). v2 đổi chéo ID hai xe ở frame 8 (IoU 0,92 và 0,93) trong khi v1 giữ 1 ID cho mỗi track suốt 16 và 14 frame, không lỗi id, nên nghiêng về MDL. Còn khả năng PRC: 8,0 track khác cùng lỗi ở frame 8 (trung vị sequence 5,0) và cách khoảng đứt 3 frame; phép đo phân biệt: xem có khoảng đứt ngay trước frame 8 và các track đó có cùng đổi ID ở frame 8 không."
+  },
+  {
+    "ep": "04-id-L1187-20",
+    "root_cause": "SNS",
+    "evidence": "Trung vị 0 điểm, cách xe 64,7 m; cả track 1187 có 13/16 frame 0 điểm, kể cả frame 15–22 (44,9–74,6 m), và trên BEV frame 17 gần như không có điểm quanh hộp (11 điểm trong 30 m). Ở frame 20 hộp nhãn và hộp v2 20149 vẫn chồng nhau (IoU 0,75) nhưng score v2 chỉ 0,49. v2 đổi ID và v1 cũng đổi ID (khớp 5/16 frame), nên nghiêng về SNS. Còn khả năng LBL: nhãn nằm trên vùng trống ở 13/16 frame; phép đo phân biệt: ở 3 frame còn điểm của track 1187, xem hộp nhãn có ôm đúng đám điểm không; nếu đám điểm lệch khỏi hộp thì là LBL."
+  },
+  {
+    "ep": "03-id-L1334-48",
+    "root_cause": "LBL",
+    "evidence": "13 dòng nhãn liền nhau f38-50 của L1334 có đúng 0 điểm LiDAR (support.csv) ở 29,2 m, nơi trung vị class 1 là 160 điểm; xác suất 13 frame đều 0 điểm dưới chuẩn ~6e-12; điểm LiDAR gần nhất cách tâm hộp 20,4 m. Giả thuyết còn lại là PRC (lệch frame nhãn/dữ liệu), phép đo phân biệt là dịch frame +1: tỉ lệ hộp 0 điểm tăng từ 0,447 lên 0,583 nên không có lệch frame. v1 cũng đổi ID đúng frame 48 (20240) nên đây không phải hồi quy của v2."
+  },
+  {
+    "ep": "04-id-L1361-39",
+    "root_cause": "MDL",
+    "evidence": "Hộp nhãn 6,45x2,71 m chứa 270 điểm LiDAR ở 37,6 m nên không phải cảm biến. v2 đổi ID 20227 sang 20225 tại f39: hai track dự đoán hoán đổi giữa hộp xe tải 6,75 m và hộp xe con 4,14 m trong cùng frame. v1 giữ ID 20234 ổn định qua f38-40."
+  },
+  {
+    "ep": "01-yaw-L1416-50",
+    "root_cause": "MDL",
+    "evidence": "Dự đoán lệch nhãn 179,0-180,0 độ ở 4/4 frame f50-53 trong khi hướng nhãn chỉ đổi 6,9 độ suốt track và tỉ lệ kích thước pred/nhãn là 1,00-1,08. v1 trên cùng frame lệch không quá 1,7 độ nên đây là hồi quy hướng của v2, không phải lỗi nhãn."
+  },
+  {
+    "ep": "05-id-L1231-18",
+    "root_cause": "MDL",
+    "evidence": "Hộp có 190 điểm ở 32,9 m (trung vị class 1 ở 30-40 m là 53 điểm); track bị sót ở f16-17 dù còn 3602 và 631 điểm rồi nhận ID mới 20179 tại f18. v1 giữ ID 20119 ổn định qua f17-19. Giả thuyết còn lại là PRC vì cách khoảng đứt f20 đúng 1 frame; phép đo phân biệt là mật độ episode quanh cửa sổ: 0 episode khác chồng lên, không có cụm lỗi quanh khoảng đứt."
+  },
+  {
+    "ep": "05-size-L1480-37",
+    "root_cause": "MDL",
+    "evidence": "Nhãn dài 9,96 và 11,64 m khớp trung vị class 3 của sequence_05 (9,97 m, n=12 track) trong khi dự đoán v2 chỉ còn 6,06 và 7,37 m; tỉ lệ pred/nhãn 0,61-0,63. v1 trên cùng frame cho 9,78 và 11,89 m nên v2 ước lượng thiếu chiều dài, nhãn không phải nguyên nhân."
+  },
+  {
+    "ep": "01-id-P20221-38",
+    "root_cause": "MDL",
+    "evidence": "Track dự đoán 20221 đổi hộp nhãn khớp từ L1329 sang L1324 tại f38 với score 0,62. Hai hộp nhãn cách nhau 3,88 m tại f38 và giữ 3,9-5,8 m suốt f35-46, mỗi hộp có điểm riêng (21 và 50 điểm) nên là hai vật khác nhau, không phải nhãn trùng. Cùng sự kiện được ghi ở phía nhãn (01-id-L1324-38 và 01-id-L1329-38) xác nhận đây là hoán đổi ID của tracker."
+  },
+  {
+    "ep": "05-size-L1305-23",
+    "root_cause": "LBL",
+    "evidence": "Nhãn 5,94-6,16 x 2,64-2,77 x 2,23-2,75 m trong khi trung vị class 1 của sequence_05 là 4,45x1,81x1,58 m (n=273 track) và dự đoán 4,45-4,59 m khớp chuẩn. Cùng episode xuất hiện ở v1 (05-size-L1305-23) với dự đoán y hệt, nên nguyên nhân chung là nhãn chứ không phải v2."
+  },
+  {
+    "ep": "04-id-P20108-16",
+    "root_cause": "MDL",
+    "evidence": "Track dự đoán 20108 đổi hộp nhãn khớp từ L1226 sang L1190 tại f16 với score 0,94. Hai hộp nhãn cách 5,90 m, cùng class 1, cùng cỡ 4,0x1,8 m và mỗi hộp có điểm riêng (66 và 92 điểm) nên là hai xe song song, không phải một vật bị tách nhãn."
+  },
+  {
+    "ep": "05-cls-L1181-6",
+    "root_cause": "MDL",
+    "evidence": "Nhãn class 1 ổn định cả 11 frame, kích thước 4,0–4,4 × 1,7–2,1 × 1,4–1,6 m (trung vị class 1: 4,42 × 1,80 × 1,55; class 2: 5,99 × 2,36 × 2,43), trung vị 83 điểm LiDAR (15–1274), 7–73 m. v1 cùng hộp, cùng ID 20073 đoán class 1; v2 hộp giống hệt nhưng đoán class 2 ở 10/10 frame khớp. Toàn bộ dữ liệu: nhầm 1→2 tăng từ 12 hộp (v1) lên 52 hộp (v2) → hồi quy phân lớp của v2."
+  },
+  {
+    "ep": "02-id-L1221-24",
+    "root_cause": "MDL",
+    "evidence": "Người đi bộ class 5 (0,8 × 0,8 × 1,7 m), 24 điểm ở 36,9 m (162 điểm ở 12,6 m frame 21). v1 khớp 11/12 frame 14–25 với một ID 20119; v2 sót 6/12 frame (17–18, 21–23 là các frame v1 vẫn khớp) rồi nhận ID mới 20145 ở frame 24 (trước đó 20114). Không sát khoảng đứt (gần nhất frame 28). Khớp lát class 5: recall 84,5% → 44,3% (441 → 231/522). Còn lại SNS (điểm thưa ở 37 m) nhưng v1 giữ được ID với cùng số điểm."
+  },
+  {
+    "ep": "03-id-L1259-51",
+    "root_cause": "SNS",
+    "evidence": "Mã tạm. Track đủ điểm ở frame 47 (1010 điểm, 6,9 m) và 51 (148 điểm, 28,2 m) nhưng 0 điểm ở frame 48–50 dù chỉ cách 13,9–24,1 m; quỹ đạo nhãn trơn (y đổi 7,4 → 5,9 → 4,5 → 4,1 m/frame, dài 3,9–4,2 m). Cả v1 và v2 cùng sót 48–50 và cùng đổi ID ở frame 51 (v1 20143 → 20246, v2 20140 → 20243) → không phải hồi quy v2. Không phải bị che: xe L1262 nằm ngay trên đường ngắm ở 9,2–9,5 m cũng 0 điểm ở frame 48–50 rồi 987 điểm ở frame 51 → cả cung phía sau xe mất điểm. Seq03 frame 48–50: 26/32 hộp nhãn < 30 m có 0 điểm, so với 53/524 ở các frame khác; cả khối frame 38–50 của seq03 có ≥ 50% hộp < 30 m là 0 điểm, trong khi seq01 và seq02 không có frame nào như vậy. Còn lại PRC (mất dữ liệu khi ghi) hoặc LBL; phép đo phân biệt: tổng số điểm thô theo góc phương vị ở frame 47–51."
+  },
+  {
+    "ep": "05-id-L1206-21",
+    "root_cause": "PRC",
+    "evidence": "Khoảng đứt dữ liệu tại frame 20 (ego T = null, timestamp nhảy 13,5 s). Nhãn frame 20 chép y nguyên frame 19 (x, y, l, yaw giống hệt; trên 5 sequence, 5/5 nhãn ngay sau khoảng đứt bị chép so với 11/5046 ở frame thường), rồi vật nhảy 12,7 m (40,1 → 27,4 m) ở frame 21. Cả v1 (20117 → 20192) và v2 (20118 → 20194) cùng đổi ID ở frame 21; 12 track khác cùng có lỗi trong ±2 frame. Điểm thưa (9–16 điểm ở 40–48 m) là yếu tố phụ."
+  },
+  {
+    "ep": "05-id-P20265-27",
+    "root_cause": "MDL",
+    "evidence": "Dự đoán v2 P20265 khớp nhãn L1368 ở frame 26 rồi chuyển sang L1370 ở frame 27–28. Hai nhãn là hai xe class 2 chạy song song cách nhau khoảng 3,1 m theo phương ngang, mỗi xe 260–573 điểm ở 27–35 m. v1 có hộp giống hệt (IoU 1,00) nhưng giữ hai ID riêng (20266 cho L1368, 20283 cho L1370) → chỉ bộ liên kết track của v2 gộp hai xe. Đoạn 3 frame nằm giữa khoảng đứt 26 và 29 (PRC là giả thuyết còn lại) nhưng v1 xử lý đúng trong cùng điều kiện."
+  },
+  {
+    "ep": "05-size-L1350-24",
+    "root_cause": "MDL",
+    "evidence": "Xe lớn class 3, 83–111 điểm ở 65–70 m. v2 dài 5,40 / 7,40 m so với v1 8,71 / 11,94 m và nhãn 8,72 / 12,00 m: tỉ lệ v2/v1 = 0,62. Trên toàn bộ dữ liệu, chiều dài v2/v1 của class 3 có trung vị 0,620, lệch > 10% ở 125/125 hộp, còn class 1, 2, 4, 5 lệch ở 0 hộp → v2 thu ngắn có hệ thống mọi xe class 3. Ghi chú LBL phụ: dài nhãn nhảy 8,72 → 12,00 m giữa 2 frame liền kề (trung vị class 3 là 12,00)."
+  },
+  {
+    "ep": "02-size-L1112-0",
+    "root_cause": "MDL",
+    "evidence": "Xe lớn class 3, rất nhiều điểm (8216–16338 điểm ở 3,4–9,1 m), đám điểm LiDAR trải dài 10,1–11,6 m theo trục xe ở frame 0–6. Nhãn dài 11,1–12,5 m và v1 dài 11,5–12,3 m khớp với đám điểm; v2 chỉ dài 7,1–7,6 m ở 12/12 frame (= 0,62 × v1). Nhãn ổn định nên lỗi nằm ở v2; cùng lỗi có hệ thống class 3 (125/125 hộp có v2/v1 ≈ 0,62)."
+  },
+  {
+    "ep": "01-cls-L1434-58",
+    "root_cause": "LBL",
+    "evidence": "Mã tạm. Nhãn ghi class 1 nhưng hộp 3,8–4,0 × 2,1–2,2 × 2,1–2,3 m, cao gần trung vị class 2 (2,43) hơn class 1 (1,55); cả v1 và v2 cùng đoán class 2 ở frame 58–59 với hộp giống hệt → không phải hồi quy v2. Track nhãn còn không nhất quán: frame 53–55 là hộp 4,5 × 1,8 × 1,6 m, 7 điểm ở (5,9; −37,0), sang frame 56 nhảy 4,2 m tới một vật đứng yên (2,9; −34,0) cao 2,24 m, 158 điểm → một track ID dùng cho hai vật. Các hộp nhãn cùng hình dạng chia 21 class 1 / 16 class 2. Còn lại MDL: cả hai bản đổi class 1 → 2 giữa frame 57 và 58 trên cùng 157 điểm; phép đo phân biệt: đối chiếu hướng dẫn gán nhãn cho xe van."
+  }
+]
